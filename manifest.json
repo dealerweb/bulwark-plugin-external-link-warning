@@ -1,0 +1,162 @@
+{
+  "id": "external-link-warning",
+  "name": "External Link Warning",
+  "version": "1.2.2",
+  "author": "Bulwark Mail Community",
+  "description": "Warns before opening external links to unknown domains. Admins can pre-populate a trusted domain list. (localized fork — 17 languages)",
+  "type": "hook",
+  "permissions": [
+    "admin:config"
+  ],
+  "entrypoint": "index.js",
+  "configSchema": {
+    "trustedDomains": {
+      "type": "string",
+      "label": "Trusted domains (organisation-wide)",
+      "description": "Comma- or newline-separated list of trusted domains. Applies to every user. Subdomains match automatically (example.com also trusts docs.example.com).",
+      "placeholder": "example.com, github.com, slack.com",
+      "default": ""
+    }
+  },
+  "settingsSchema": {
+    "trustedDomainsCsv": {
+      "type": "string",
+      "label": "Trusted domains",
+      "description": "Comma- or newline-separated list of trusted domains (e.g. example.com, github.com). Subdomains are matched automatically.",
+      "default": ""
+    },
+    "warnOnSameDomainEmail": {
+      "type": "boolean",
+      "label": "Warn even when sender domain matches",
+      "description": "If enabled, warn even when the link domain matches the sender's email domain.",
+      "default": false
+    },
+    "rememberLocalChoices": {
+      "type": "boolean",
+      "label": "Allow “Always trust” checkbox",
+      "description": "When enabled, the warning dialog includes a checkbox that permanently trusts the domain on this device.",
+      "default": true
+    }
+  },
+  "locales": {
+    "en": {
+      "dialogTitle": "Open external link?",
+      "dialogMessage": "You're about to visit {hostname}.\n\n{href}\n\nThis domain isn't on your trusted list — only continue if you recognise it.",
+      "confirmLabel": "Continue",
+      "cancelLabel": "Cancel",
+      "trustedAdded": "Added to trusted domains"
+    },
+    "de": {
+      "dialogTitle": "Externen Link öffnen?",
+      "dialogMessage": "Du bist dabei, {hostname} zu besuchen.\n\n{href}\n\nDiese Domain steht nicht auf deiner Liste vertrauenswürdiger Domains — fahre nur fort, wenn du sie kennst.",
+      "confirmLabel": "Fortfahren",
+      "cancelLabel": "Abbrechen",
+      "trustedAdded": "Zu vertrauenswürdigen Domains hinzugefügt"
+    },
+    "cs": {
+      "dialogTitle": "Otevřít externí odkaz?",
+      "dialogMessage": "Chystáte se navštívit {hostname}.\n\n{href}\n\nTato doména není na vašem seznamu důvěryhodných — pokračujte jen, pokud ji znáte.",
+      "confirmLabel": "Pokračovat",
+      "cancelLabel": "Zrušit",
+      "trustedAdded": "Přidáno mezi důvěryhodné domény"
+    },
+    "da": {
+      "dialogTitle": "Åbn eksternt link?",
+      "dialogMessage": "Du er ved at besøge {hostname}.\n\n{href}\n\nDette domæne er ikke på din liste over betroede — fortsæt kun, hvis du genkender det.",
+      "confirmLabel": "Fortsæt",
+      "cancelLabel": "Annuller",
+      "trustedAdded": "Føjet til betroede domæner"
+    },
+    "es": {
+      "dialogTitle": "¿Abrir enlace externo?",
+      "dialogMessage": "Estás a punto de visitar {hostname}.\n\n{href}\n\nEste dominio no está en tu lista de confianza: continúa solo si lo reconoces.",
+      "confirmLabel": "Continuar",
+      "cancelLabel": "Cancelar",
+      "trustedAdded": "Añadido a dominios de confianza"
+    },
+    "fr": {
+      "dialogTitle": "Ouvrir le lien externe ?",
+      "dialogMessage": "Vous êtes sur le point de visiter {hostname}.\n\n{href}\n\nCe domaine ne figure pas dans votre liste de confiance — ne continuez que si vous le reconnaissez.",
+      "confirmLabel": "Continuer",
+      "cancelLabel": "Annuler",
+      "trustedAdded": "Ajouté aux domaines de confiance"
+    },
+    "it": {
+      "dialogTitle": "Aprire il link esterno?",
+      "dialogMessage": "Stai per visitare {hostname}.\n\n{href}\n\nQuesto dominio non è nel tuo elenco attendibile: continua solo se lo riconosci.",
+      "confirmLabel": "Continua",
+      "cancelLabel": "Annulla",
+      "trustedAdded": "Aggiunto ai domini attendibili"
+    },
+    "ja": {
+      "dialogTitle": "外部リンクを開きますか？",
+      "dialogMessage": "{hostname} にアクセスしようとしています。\n\n{href}\n\nこのドメインは信頼リストにありません。心当たりがある場合のみ続行してください。",
+      "confirmLabel": "続行",
+      "cancelLabel": "キャンセル",
+      "trustedAdded": "信頼するドメインに追加しました"
+    },
+    "ko": {
+      "dialogTitle": "외부 링크를 여시겠습니까?",
+      "dialogMessage": "{hostname}에 방문하려고 합니다.\n\n{href}\n\n이 도메인은 신뢰 목록에 없습니다. 아는 경우에만 계속하세요.",
+      "confirmLabel": "계속",
+      "cancelLabel": "취소",
+      "trustedAdded": "신뢰할 수 있는 도메인에 추가됨"
+    },
+    "lv": {
+      "dialogTitle": "Atvērt ārējo saiti?",
+      "dialogMessage": "Jūs gatavojaties apmeklēt {hostname}.\n\n{href}\n\nŠī domēna nav jūsu uzticamo sarakstā — turpiniet tikai tad, ja to atpazīstat.",
+      "confirmLabel": "Turpināt",
+      "cancelLabel": "Atcelt",
+      "trustedAdded": "Pievienots uzticamajiem domēniem"
+    },
+    "nl": {
+      "dialogTitle": "Externe link openen?",
+      "dialogMessage": "Je staat op het punt {hostname} te bezoeken.\n\n{href}\n\nDit domein staat niet op je vertrouwde lijst — ga alleen verder als je het herkent.",
+      "confirmLabel": "Doorgaan",
+      "cancelLabel": "Annuleren",
+      "trustedAdded": "Toegevoegd aan vertrouwde domeinen"
+    },
+    "pl": {
+      "dialogTitle": "Otworzyć link zewnętrzny?",
+      "dialogMessage": "Zamierzasz odwiedzić {hostname}.\n\n{href}\n\nTa domena nie znajduje się na liście zaufanych — kontynuuj tylko, jeśli ją rozpoznajesz.",
+      "confirmLabel": "Kontynuuj",
+      "cancelLabel": "Anuluj",
+      "trustedAdded": "Dodano do zaufanych domen"
+    },
+    "pt": {
+      "dialogTitle": "Abrir ligação externa?",
+      "dialogMessage": "Está prestes a visitar {hostname}.\n\n{href}\n\nEste domínio não está na sua lista de confiança — continue apenas se o reconhecer.",
+      "confirmLabel": "Continuar",
+      "cancelLabel": "Cancelar",
+      "trustedAdded": "Adicionado aos domínios fiáveis"
+    },
+    "ru": {
+      "dialogTitle": "Открыть внешнюю ссылку?",
+      "dialogMessage": "Вы собираетесь посетить {hostname}.\n\n{href}\n\nЭтот домен отсутствует в вашем списке доверенных — продолжайте, только если вы его узнаёте.",
+      "confirmLabel": "Продолжить",
+      "cancelLabel": "Отмена",
+      "trustedAdded": "Добавлено в доверенные домены"
+    },
+    "tr": {
+      "dialogTitle": "Harici bağlantı açılsın mı?",
+      "dialogMessage": "{hostname} adresini ziyaret etmek üzeresiniz.\n\n{href}\n\nBu alan adı güvenilir listenizde değil — yalnızca tanıyorsanız devam edin.",
+      "confirmLabel": "Devam et",
+      "cancelLabel": "İptal",
+      "trustedAdded": "Güvenilir alan adlarına eklendi"
+    },
+    "uk": {
+      "dialogTitle": "Відкрити зовнішнє посилання?",
+      "dialogMessage": "Ви збираєтеся відвідати {hostname}.\n\n{href}\n\nЦей домен відсутній у вашому списку довірених — продовжуйте, лише якщо впізнаєте його.",
+      "confirmLabel": "Продовжити",
+      "cancelLabel": "Скасувати",
+      "trustedAdded": "Додано до довірених доменів"
+    },
+    "zh": {
+      "dialogTitle": "打开外部链接？",
+      "dialogMessage": "您即将访问 {hostname}。\n\n{href}\n\n该域名不在您的信任列表中——只有在您认识它时才继续。",
+      "confirmLabel": "继续",
+      "cancelLabel": "取消",
+      "trustedAdded": "已添加到信任域名"
+    }
+  }
+}
