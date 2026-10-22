@@ -28,9 +28,13 @@ module.exports = __toCommonJS(index_exports);
 // (older Bulwark) or has no translation for the active locale.
 var EN_FALLBACK = {
   dialogTitle: "Open external link?",
-  dialogMessage: "You're about to visit {hostname}.\n\n{href}\n\nThis domain isn't on your trusted list — only continue if you recognise it.",
+  dialogMessage: "You're about to visit {hostname}.\n\n{href}\n\nThis domain isn't on your trusted list. Only continue if you recognise it.",
   confirmLabel: "Continue",
   cancelLabel: "Cancel",
+  trustTitle: "Trust {hostname} from now on?",
+  trustMessage: "Links to {hostname} and its subdomains will open without this warning on this device.",
+  trustConfirm: "Always trust {hostname}",
+  trustCancel: "Just this once",
   trustedAdded: "Added to trusted domains"
 };
 function tr(key, vars) {
@@ -112,6 +116,27 @@ async function addLocalTrust(domain) {
   await pluginApi.storage.set("localTrusted", localTrusted);
   pluginApi.toast.success(tr("trustedAdded"));
 }
+async function confirmAndOpen(href, target, hostname) {
+  const proceed = await pluginApi.ui.confirm({
+    title: tr("dialogTitle"),
+    message: tr("dialogMessage", { hostname, href }),
+    confirmLabel: tr("confirmLabel"),
+    cancelLabel: tr("cancelLabel")
+  });
+  if (!proceed) return;
+  // "Continue" opens the link once; only the follow-up's own button
+  // remembers the domain.
+  if (pluginApi.plugin.settings.rememberLocalChoices !== false) {
+    const always = await pluginApi.ui.confirm({
+      title: tr("trustTitle", { hostname }),
+      message: tr("trustMessage", { hostname }),
+      confirmLabel: tr("trustConfirm", { hostname }),
+      cancelLabel: tr("trustCancel")
+    });
+    if (always) await addLocalTrust(hostname);
+  }
+  await pluginApi.ui.openExternalUrl(href, target || "_blank");
+}
 async function activate(api) {
   pluginApi = api;
   const stored = await api.storage.get("localTrusted");
@@ -127,17 +152,12 @@ var hooks = {
     if (!hostname) return;
     const trusted = await getTrustedList();
     if (isTrusted(hostname, trusted)) return;
-    const proceed = await pluginApi.ui.confirm({
-      title: tr("dialogTitle"),
-      message: tr("dialogMessage", { hostname, href: ctx.href }),
-      confirmLabel: tr("confirmLabel"),
-      cancelLabel: tr("cancelLabel")
+    // Stop the host's navigation right away and ask on our own: awaiting the
+    // dialogs here would let the host's hook timeout open the link while the
+    // user is still deciding.
+    confirmAndOpen(ctx.href, ctx.target, hostname).catch((err) => {
+      pluginApi.log.warn("External link dialog failed", err);
     });
-    if (!proceed) return false;
-    await pluginApi.ui.openExternalUrl(ctx.href, ctx.target || "_blank");
-    if (pluginApi.plugin.settings.rememberLocalChoices !== false) {
-      await addLocalTrust(hostname);
-    }
     return false;
   }
 };
