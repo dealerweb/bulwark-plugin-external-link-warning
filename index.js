@@ -32,7 +32,7 @@ var EN_FALLBACK = {
   confirmLabel: "Continue",
   cancelLabel: "Cancel",
   trustTitle: "Trust {hostname} from now on?",
-  trustMessage: "Links to {hostname} and its subdomains will open without this warning on this device.",
+  trustMessage: "Links to {hostname} and its subdomains will open without this warning.",
   trustConfirm: "Always trust {hostname}",
   trustCancel: "Just this once",
   trustedAdded: "Added to trusted domains"
@@ -87,7 +87,15 @@ var pluginApi = null;
 var cachedAdminDomains = [];
 var adminFetched = false;
 var adminFetchPromise = null;
-var localTrusted = [];
+// "Always trust" keeps one synced key per domain (api.storage with
+// { sync: true }, Bulwark 1.22+). Bulwark deletes a plugin's storage when the
+// account signs out; with settings sync on, the synced keys come back with the
+// next sign-in and reach the account's other browsers. One key per domain lets
+// two browsers add domains at the same time without overwriting each other,
+// and leaves each domain removable on its own.
+var TRUST_PREFIX = "trust:";
+// Up to 1.3.1 the list lived under this one key, in this browser only.
+var LEGACY_KEY = "localTrusted";
 function fetchAdminDomains() {
   if (adminFetched) return Promise.resolve(cachedAdminDomains);
   if (adminFetchPromise) return adminFetchPromise;
@@ -105,16 +113,58 @@ function fetchAdminDomains() {
   })();
   return adminFetchPromise;
 }
+// Read on every link: the synced keys arrive with the sign-in, possibly after
+// the plugin started, and the account's other browsers add to them.
+async function readTrusted() {
+  try {
+    const keys = (await pluginApi.storage.keys()) || [];
+    const domains = keys.filter((key) => typeof key === "string" && key.startsWith(TRUST_PREFIX)).map((key) => key.slice(TRUST_PREFIX.length));
+    if (keys.includes(LEGACY_KEY)) {
+      const legacy = await pluginApi.storage.get(LEGACY_KEY);
+      if (Array.isArray(legacy)) domains.push(...legacy.filter((d) => typeof d === "string" && d));
+    }
+    return domains;
+  } catch (err) {
+    pluginApi.log.warn("Could not read the trusted domains", err);
+    return [];
+  }
+}
 async function getTrustedList() {
   const userDomains = parseDomains(pluginApi.plugin.settings.trustedDomainsCsv);
   const adminDomains = await fetchAdminDomains();
-  return [.../* @__PURE__ */ new Set([...adminDomains, ...userDomains, ...localTrusted])];
+  const alwaysTrusted = await readTrusted();
+  return [.../* @__PURE__ */ new Set([...adminDomains, ...userDomains, ...alwaysTrusted])];
+}
+async function remember(domain) {
+  const key = TRUST_PREFIX + domain;
+  try {
+    await pluginApi.storage.set(key, true, { sync: true });
+    return true;
+  } catch (err) {
+    pluginApi.log.warn("Could not sync the trusted domain, keeping it in this browser", err);
+  }
+  // Synced plugin storage is full (16 KB per plugin): this browser at least.
+  try {
+    await pluginApi.storage.set(key, true);
+    return true;
+  } catch (err) {
+    pluginApi.log.warn("Could not remember the trusted domain", err);
+    return false;
+  }
 }
 async function addLocalTrust(domain) {
-  if (!domain || localTrusted.includes(domain)) return;
-  localTrusted.push(domain);
-  await pluginApi.storage.set("localTrusted", localTrusted);
-  pluginApi.toast.success(tr("trustedAdded"));
+  if (!domain) return;
+  if ((await readTrusted()).includes(domain)) return;
+  if (await remember(domain)) pluginApi.toast.success(tr("trustedAdded"));
+}
+async function migrateLegacy() {
+  const legacy = await pluginApi.storage.get(LEGACY_KEY);
+  if (!Array.isArray(legacy)) return;
+  let moved = true;
+  for (const domain of legacy) {
+    if (typeof domain === "string" && domain && !(await remember(domain))) moved = false;
+  }
+  if (moved) await pluginApi.storage.remove(LEGACY_KEY);
 }
 async function confirmAndOpen(href, target, hostname) {
   const proceed = await pluginApi.ui.confirm({
@@ -139,9 +189,10 @@ async function confirmAndOpen(href, target, hostname) {
 }
 async function activate(api) {
   pluginApi = api;
-  const stored = await api.storage.get("localTrusted");
-  localTrusted = Array.isArray(stored) ? stored.slice() : [];
   fetchAdminDomains().catch(() => {
+  });
+  migrateLegacy().catch((err) => {
+    api.log.warn("Could not move the trusted domains to synced storage", err);
   });
   api.log.info("External Link Warning plugin activated");
 }

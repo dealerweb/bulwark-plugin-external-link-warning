@@ -1,12 +1,13 @@
 {
   "id": "external-link-warning",
   "name": "External Link Warning",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "author": "Bulwark Mail Community",
   "description": "Warns before opening external links to unknown domains. Admins can pre-populate a trusted domain list. (localized fork, 17 languages)",
   "type": "hook",
   "permissions": [
-    "admin:config"
+    "admin:config",
+    "links:check"
   ],
   "entrypoint": "index.js",
   "configSchema": {
@@ -34,7 +35,7 @@
     "rememberLocalChoices": {
       "type": "boolean",
       "label": "Offer “Always trust”",
-      "description": "After you continue to an unknown domain, ask whether to always trust it on this device. Only the “Always trust” button remembers the domain.",
+      "description": "After you continue to an unknown domain, ask whether to always trust it. Only the “Always trust” button remembers the domain.",
       "default": true
     }
   },
@@ -45,7 +46,7 @@
       "confirmLabel": "Continue",
       "cancelLabel": "Cancel",
       "trustTitle": "Trust {hostname} from now on?",
-      "trustMessage": "Links to **{hostname}** and its subdomains will open without this warning on this device.",
+      "trustMessage": "Links to **{hostname}** and its subdomains will open without this warning.",
       "trustConfirm": "Always trust {hostname}",
       "trustCancel": "Just this once",
       "trustedAdded": "Added to trusted domains"
@@ -56,7 +57,7 @@
       "confirmLabel": "Fortfahren",
       "cancelLabel": "Abbrechen",
       "trustTitle": "{hostname} ab jetzt vertrauen?",
-      "trustMessage": "Links zu **{hostname}** und ihren Subdomains öffnen sich auf diesem Gerät dann ohne diese Warnung.",
+      "trustMessage": "Links zu **{hostname}** und ihren Subdomains öffnen sich dann ohne diese Warnung.",
       "trustConfirm": "{hostname} immer vertrauen",
       "trustCancel": "Nur dieses Mal",
       "trustedAdded": "Zu vertrauenswürdigen Domains hinzugefügt"
@@ -67,7 +68,7 @@
       "confirmLabel": "Pokračovat",
       "cancelLabel": "Zrušit",
       "trustTitle": "Od teď důvěřovat doméně {hostname}?",
-      "trustMessage": "Odkazy na **{hostname}** a její subdomény se na tomto zařízení budou otevírat bez tohoto varování.",
+      "trustMessage": "Odkazy na **{hostname}** a její subdomény se budou otevírat bez tohoto varování.",
       "trustConfirm": "Vždy důvěřovat doméně {hostname}",
       "trustCancel": "Jen tentokrát",
       "trustedAdded": "Přidáno mezi důvěryhodné domény"
@@ -78,7 +79,7 @@
       "confirmLabel": "Fortsæt",
       "cancelLabel": "Annuller",
       "trustTitle": "Stol på {hostname} fremover?",
-      "trustMessage": "Links til **{hostname}** og dets underdomæner åbnes på denne enhed uden denne advarsel.",
+      "trustMessage": "Links til **{hostname}** og dets underdomæner åbnes uden denne advarsel.",
       "trustConfirm": "Stol altid på {hostname}",
       "trustCancel": "Kun denne gang",
       "trustedAdded": "Føjet til betroede domæner"
@@ -89,7 +90,7 @@
       "confirmLabel": "Continuar",
       "cancelLabel": "Cancelar",
       "trustTitle": "¿Confiar en {hostname} a partir de ahora?",
-      "trustMessage": "Los enlaces a **{hostname}** y sus subdominios se abrirán en este dispositivo sin esta advertencia.",
+      "trustMessage": "Los enlaces a **{hostname}** y sus subdominios se abrirán sin esta advertencia.",
       "trustConfirm": "Confiar siempre en {hostname}",
       "trustCancel": "Solo esta vez",
       "trustedAdded": "Añadido a dominios de confianza"
@@ -100,7 +101,7 @@
       "confirmLabel": "Continuer",
       "cancelLabel": "Annuler",
       "trustTitle": "Faire confiance à {hostname} désormais ?",
-      "trustMessage": "Les liens vers **{hostname}** et ses sous-domaines s'ouvriront sur cet appareil sans cet avertissement.",
+      "trustMessage": "Les liens vers **{hostname}** et ses sous-domaines s'ouvriront sans cet avertissement.",
       "trustConfirm": "Toujours faire confiance à {hostname}",
       "trustCancel": "Juste cette fois",
       "trustedAdded": "Ajouté aux domaines de confiance"
@@ -111,7 +112,7 @@
       "confirmLabel": "Continua",
       "cancelLabel": "Annulla",
       "trustTitle": "Considerare attendibile {hostname} d'ora in poi?",
-      "trustMessage": "I link a **{hostname}** e ai suoi sottodomini si apriranno su questo dispositivo senza questo avviso.",
+      "trustMessage": "I link a **{hostname}** e ai suoi sottodomini si apriranno senza questo avviso.",
       "trustConfirm": "Considera sempre attendibile {hostname}",
       "trustCancel": "Solo questa volta",
       "trustedAdded": "Aggiunto ai domini attendibili"
@@ -122,7 +123,7 @@
       "confirmLabel": "続行",
       "cancelLabel": "キャンセル",
       "trustTitle": "今後 {hostname} を信頼しますか？",
-      "trustMessage": "このデバイスでは、**{hostname}** とそのサブドメインへのリンクがこの警告なしで開きます。",
+      "trustMessage": "**{hostname}** とそのサブドメインへのリンクがこの警告なしで開きます。",
       "trustConfirm": "{hostname} を常に信頼",
       "trustCancel": "今回のみ",
       "trustedAdded": "信頼するドメインに追加しました"
@@ -133,7 +134,7 @@
       "confirmLabel": "계속",
       "cancelLabel": "취소",
       "trustTitle": "앞으로 {hostname}을(를) 신뢰하시겠습니까?",
-      "trustMessage": "이 기기에서 **{hostname}** 및 하위 도메인 링크가 이 경고 없이 열립니다.",
+      "trustMessage": "**{hostname}** 및 하위 도메인 링크가 이 경고 없이 열립니다.",
       "trustConfirm": "{hostname} 항상 신뢰",
       "trustCancel": "이번만",
       "trustedAdded": "신뢰할 수 있는 도메인에 추가됨"
@@ -144,7 +145,7 @@
       "confirmLabel": "Turpināt",
       "cancelLabel": "Atcelt",
       "trustTitle": "Turpmāk uzticēties {hostname}?",
-      "trustMessage": "Saites uz **{hostname}** un tā apakšdomēniem šajā ierīcē tiks atvērtas bez šī brīdinājuma.",
+      "trustMessage": "Saites uz **{hostname}** un tā apakšdomēniem tiks atvērtas bez šī brīdinājuma.",
       "trustConfirm": "Vienmēr uzticēties {hostname}",
       "trustCancel": "Tikai šoreiz",
       "trustedAdded": "Pievienots uzticamajiem domēniem"
@@ -155,7 +156,7 @@
       "confirmLabel": "Doorgaan",
       "cancelLabel": "Annuleren",
       "trustTitle": "{hostname} voortaan vertrouwen?",
-      "trustMessage": "Links naar **{hostname}** en de subdomeinen ervan openen op dit apparaat zonder deze waarschuwing.",
+      "trustMessage": "Links naar **{hostname}** en de subdomeinen ervan openen zonder deze waarschuwing.",
       "trustConfirm": "{hostname} altijd vertrouwen",
       "trustCancel": "Alleen deze keer",
       "trustedAdded": "Toegevoegd aan vertrouwde domeinen"
@@ -166,7 +167,7 @@
       "confirmLabel": "Kontynuuj",
       "cancelLabel": "Anuluj",
       "trustTitle": "Ufać domenie {hostname} od teraz?",
-      "trustMessage": "Linki do **{hostname}** i jej subdomen będą otwierane na tym urządzeniu bez tego ostrzeżenia.",
+      "trustMessage": "Linki do **{hostname}** i jej subdomen będą otwierane bez tego ostrzeżenia.",
       "trustConfirm": "Zawsze ufaj domenie {hostname}",
       "trustCancel": "Tylko tym razem",
       "trustedAdded": "Dodano do zaufanych domen"
@@ -177,7 +178,7 @@
       "confirmLabel": "Continuar",
       "cancelLabel": "Cancelar",
       "trustTitle": "Confiar em {hostname} a partir de agora?",
-      "trustMessage": "As ligações para **{hostname}** e os seus subdomínios vão abrir neste dispositivo sem este aviso.",
+      "trustMessage": "As ligações para **{hostname}** e os seus subdomínios vão abrir sem este aviso.",
       "trustConfirm": "Confiar sempre em {hostname}",
       "trustCancel": "Só desta vez",
       "trustedAdded": "Adicionado aos domínios fiáveis"
@@ -188,7 +189,7 @@
       "confirmLabel": "Продолжить",
       "cancelLabel": "Отмена",
       "trustTitle": "Доверять {hostname} с этого момента?",
-      "trustMessage": "Ссылки на **{hostname}** и его поддомены будут открываться на этом устройстве без этого предупреждения.",
+      "trustMessage": "Ссылки на **{hostname}** и его поддомены будут открываться без этого предупреждения.",
       "trustConfirm": "Всегда доверять {hostname}",
       "trustCancel": "Только в этот раз",
       "trustedAdded": "Добавлено в доверенные домены"
@@ -199,7 +200,7 @@
       "confirmLabel": "Devam et",
       "cancelLabel": "İptal",
       "trustTitle": "{hostname} bundan sonra güvenilir sayılsın mı?",
-      "trustMessage": "**{hostname}** ve alt alan adlarına giden bağlantılar bu cihazda bu uyarı olmadan açılacak.",
+      "trustMessage": "**{hostname}** ve alt alan adlarına giden bağlantılar bu uyarı olmadan açılacak.",
       "trustConfirm": "{hostname} için her zaman güven",
       "trustCancel": "Yalnızca bu sefer",
       "trustedAdded": "Güvenilir alan adlarına eklendi"
@@ -210,7 +211,7 @@
       "confirmLabel": "Продовжити",
       "cancelLabel": "Скасувати",
       "trustTitle": "Довіряти {hostname} відтепер?",
-      "trustMessage": "Посилання на **{hostname}** та його піддомени відкриватимуться на цьому пристрої без цього попередження.",
+      "trustMessage": "Посилання на **{hostname}** та його піддомени відкриватимуться без цього попередження.",
       "trustConfirm": "Завжди довіряти {hostname}",
       "trustCancel": "Лише цього разу",
       "trustedAdded": "Додано до довірених доменів"
@@ -221,7 +222,7 @@
       "confirmLabel": "继续",
       "cancelLabel": "取消",
       "trustTitle": "今后信任 {hostname}？",
-      "trustMessage": "在此设备上，指向 **{hostname}** 及其子域名的链接将直接打开，不再显示此警告。",
+      "trustMessage": "指向 **{hostname}** 及其子域名的链接将直接打开，不再显示此警告。",
       "trustConfirm": "始终信任 {hostname}",
       "trustCancel": "仅此一次",
       "trustedAdded": "已添加到信任域名"
