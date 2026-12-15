@@ -33,7 +33,7 @@ var EN_FALLBACK = {
   cancelLabel: "Cancel",
   trustTitle: "Trust {hostname} from now on?",
   trustMessage: "Links to {hostname} and its subdomains will open without this warning.",
-  trustConfirm: "Always trust {hostname}",
+  trustConfirm: "Always trust",
   trustCancel: "Just this once",
   trustedAdded: "Added to trusted domains"
 };

@@ -1,8 +1,9 @@
 # external-link-warning (localized fork)
 
 Localized fork of the Bulwark community `External Link Warning` plugin: the
-warning dialog (title, message, buttons), the "Always trust" question and the "trusted" toast are translated
-into 17 languages via the manifest `locales` table and `api.i18n.t()`.
+warning dialog (title, message, buttons), the "Always trust" question, the
+"trusted" toast and the per-user settings are translated into all 34 languages
+Bulwark offers, via the manifest `locales` table and `api.i18n.t()`.
 
 Requires **Bulwark 1.21.2+**, the first version with the `links:check`
 permission; older versions refuse the upload. "Always trust" outlasts a
@@ -22,7 +23,11 @@ sign-out from Bulwark 1.22.0 on, with settings sync (see Notes).
 
 ## Languages
 
-en, de, cs, da, es, fr, it, ja, ko, lv, nl, pl, pt, ru, tr, uk, zh
+en, de, ar, ca, cs, da, el, es, et, fa, fr, he, hu, it, ja, ko, lv, mn, nb, nl,
+nn, pl, pt, ro, ru, sk, sl, sv, th, tr, uk, vi, zh, zh-TW
+
+Each language addresses the user the way Bulwark does in it: German with "Sie",
+Portuguese as in Brazil.
 
 ## Configuration
 
@@ -50,3 +55,12 @@ without it they last until the sign-out, as before. The list 1.3.1 kept in the
 browser moves over at the first start. The manifest now declares
 `links:check`: Bulwark grants it to this plugin id without the declaration
 only until a release declares it.
+
+v1.5.0 covers all 34 Bulwark languages and translates the per-user settings:
+Bulwark (1.15.0+) shows a setting's label or description translated when that
+English text is a key in the plugin's `locales`. German now uses "Sie" and
+Portuguese is Brazilian, like Bulwark's own texts. The "Warn even when sender
+domain matches" toggle is gone: the link hook never learns the sender, so it
+had no effect. The "Always trust" button no longer names the domain (the title
+and the text do), so both buttons fit on one line: Bulwark's dialog buttons
+have a fixed height, and a label that wraps fills it.
